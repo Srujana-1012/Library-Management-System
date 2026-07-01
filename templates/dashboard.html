@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ===========================
+        WELCOME SECTION
+=========================== -->
+
+<div class="welcome-section">
+
+    <div class="welcome-text">
+
+        <h1>👋 Welcome Back, {{ session['name'] }}</h1>
+
+        <p>
+            Monitor books, manage students, issue & return books,
+            and track all library activities from one place.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+      LIBRARY OVERVIEW
+=========================== -->
+
+<div class="section-title">
+
+    <h3>
+
+        <i class="bi bi-bar-chart-fill"></i>
+
+        Library Overview
+
+    </h3>
+
+</div>
+
+<!-- ===========================
+        STATISTICS
+=========================== -->
+
+<div class="stats-grid">
+
+    <div class="stat-card purple">
+
+        <div class="stat-icon">
+            <i class="bi bi-book"></i>
+        </div>
+
+        <div>
+
+            <h2>{{ total_books }}</h2>
+
+            <p>Total Books</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card green">
+
+        <div class="stat-icon">
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div>
+
+            <h2>{{ available_books }}</h2>
+
+            <p>Available Books</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card blue">
+
+        <div class="stat-icon">
+            <i class="bi bi-arrow-left-right"></i>
+        </div>
+
+        <div>
+
+            <h2>{{ issued_books }}</h2>
+
+            <p>Issued Books</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card pink">
+
+        <div class="stat-icon">
+            <i class="bi bi-people-fill"></i>
+        </div>
+
+        <div>
+
+            <h2>{{ total_students }}</h2>
+
+            <p>Registered Students</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+      DASHBOARD CONTENT
+=========================== -->
+
+<div class="dashboard-row">
+
+    <!-- Recent Activity -->
+
+    <div class="activity-card">
+
+        <h3>
+
+            <i class="bi bi-clock-history"></i>
+
+            Recent Activity
+
+        </h3>
+
+        <div class="activity-list">
+
+            {% if recent_activity %}
+
+                {% for activity in recent_activity %}
+
+                <div class="activity-item">
+
+                    {% if activity[2] == "Issued" %}
+
+                        <i class="bi bi-arrow-up-circle-fill text-warning"></i>
+
+                        <div>
+
+                            <strong>{{ activity[0] }}</strong><br>
+
+                            Issued to
+                            <strong>{{ activity[1] }}</strong>
+
+                            <br>
+
+                            <small>{{ activity[3] }}</small>
+
+                        </div>
+
+                    {% else %}
+
+                        <i class="bi bi-arrow-down-circle-fill text-success"></i>
+
+                        <div>
+
+                            <strong>{{ activity[0] }}</strong><br>
+
+                            Returned by
+                            <strong>{{ activity[1] }}</strong>
+
+                            <br>
+
+                            <small>{{ activity[4] }}</small>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% if not loop.last %}
+                <hr>
+                {% endif %}
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="text-center py-4">
+
+                    <i class="bi bi-clock-history"
+                       style="font-size:40px;color:#94a3b8;"></i>
+
+                    <p class="mt-3">
+
+                        No recent activity found.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="quick-actions">
+
+        <h3>
+
+            <i class="bi bi-lightning-charge-fill"></i>
+
+            Quick Actions
+
+        </h3>
+
+        <a href="{{ url_for('add_book') }}" class="dashboard-btn">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Add New Book
+
+        </a>
+
+        <a href="{{ url_for('issue_book') }}" class="dashboard-btn">
+
+            <i class="bi bi-arrow-left-right"></i>
+
+            Issue Book
+
+        </a>
+
+        <a href="{{ url_for('books') }}" class="dashboard-btn">
+
+            <i class="bi bi-book"></i>
+
+            View Books
+
+        </a>
+
+        <a href="{{ url_for('students') }}" class="dashboard-btn">
+
+            <i class="bi bi-people-fill"></i>
+
+            Students
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Issue Book{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="form-title">
+        <i class="bi bi-arrow-left-right"></i>
+        Issue Book
+    </h2>
+
+    <p class="subtitle">
+        Enter the Book ID and Student Name to issue a book.
+    </p>
+
+    <form method="POST">
+
+        <!-- Book Name -->
+
+        <div class="form-group">
+
+            <label>
+                <i class="bi bi-hash"></i>
+                Book name
+            </label>
+
+            <input
+                type="text"
+                name="book_name"
+                placeholder="Enter Book name"
+                required>
+
+        </div>
+
+        <!-- Student Name -->
+
+        <div class="form-group">
+
+            <label>
+                <i class="bi bi-person-fill"></i>
+                Student Name
+            </label>
+
+            <input
+                type="text"
+                name="student"
+                placeholder="Enter Student Name"
+                required>
+
+        </div>
+
+        <div class="mt-30">
+
+            <button type="submit" class="btn btn-primary">
+
+                <i class="bi bi-check-circle"></i>
+
+                Issue Book
+
+            </button>
+
+            <a href="{{ url_for('books') }}" class="btn btn-danger">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

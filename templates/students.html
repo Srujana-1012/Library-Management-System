@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h2><i class="bi bi-people-fill"></i> Students</h2>
+        <p>Manage all registered students.</p>
+    </div>
+
+    <a href="{{ url_for('add_student') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i>
+        Add Student
+    </a>
+
+</div>
+
+<div class="table-container">
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>USN</th>
+<th>Department</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student[0] }}</td>
+<td>{{ student[1] }}</td>
+<td>{{ student[2] }}</td>
+<td>{{ student[3] }}</td>
+<td>{{ student[4] }}</td>
+<td>{{ student[5] }}</td>
+
+<td>
+
+<a href="{{ url_for('edit_student', id=student[0]) }}"
+class="btn btn-warning">
+
+<i class="bi bi-pencil-square"></i>
+
+</a>
+
+<a href="{{ url_for('delete_student', id=student[0]) }}"
+class="btn btn-danger"
+onclick="return confirm('Delete this student?')">
+
+<i class="bi bi-trash"></i>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Book{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="form-title">
+        <i class="bi bi-pencil-square"></i>
+        Edit Book
+    </h2>
+
+    <p class="subtitle">
+        Update the book details below.
+    </p>
+
+    <form method="POST">
+
+        <!-- Book Name -->
+
+        <div class="form-group">
+
+            <label>
+                <i class="bi bi-book"></i>
+                Book Name
+            </label>
+
+            <input
+                type="text"
+                name="book_name"
+                value="{{ book[1] }}"
+                required>
+
+        </div>
+
+        <!-- Author -->
+
+        <div class="form-group">
+
+            <label>
+                <i class="bi bi-person"></i>
+                Author Name
+            </label>
+
+            <input
+                type="text"
+                name="author"
+                value="{{ book[2] }}"
+                required>
+
+        </div>
+
+        <!-- Category -->
+
+        <div class="form-group">
+
+            <label>
+                <i class="bi bi-grid"></i>
+                Category
+            </label>
+
+            <input
+                type="text"
+                name="category"
+                value="{{ book[3] }}"
+                required>
+
+        </div>
+
+        <div class="mt-30">
+
+            <button type="submit" class="btn btn-success">
+
+                <i class="bi bi-check-circle"></i>
+
+                Update Book
+
+            </button>
+
+            <a href="{{ url_for('books') }}" class="btn btn-danger">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
